@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "i18next-py"
+version = "0.1.0"
+description = "i18next for Python: read the same i18next JSON translation files as your React, Vue or Svelte frontend, with the same keys, namespaces, CLDR plurals, context, interpolation, $t() nesting and fallbacks. A port of i18next 27."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Abdul Moueed Alvi" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["i18next", "i18n", "translation", "localization", "l10n", "plurals", "cldr", "django", "fastapi", "flask"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Internationalization",
+    "Topic :: Software Development :: Localization",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/Abdulmoueed6Alvi/i18next-py"
+Source = "https://github.com/Abdulmoueed6Alvi/i18next-py"
+Issues = "https://github.com/Abdulmoueed6Alvi/i18next-py/issues"
+Changelog = "https://github.com/Abdulmoueed6Alvi/i18next-py/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5", "mypy>=1.10"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "script", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE"]
+exclude = ["tests/js/node_modules", "tests/js/package-lock.json"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/i18next_py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["UP006", "UP007", "UP035", "UP045", "E741"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/i18next_py"]
